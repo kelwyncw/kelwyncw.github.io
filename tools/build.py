@@ -15,7 +15,7 @@ S={
 'en':dict(lang="en",nav=[("home.html#projects","Projects"),("podcast.html","Podcast"),("daily-reset-tarot.html","Tarot"),("home.html#about","About"),("contact.html","Contact")],
   cta="Get in touch",switch=("中","zh"),signoff="Made on the outskirts.",loc="London"),
 'zh':dict(lang="zh-Hant",nav=[("home.html#projects","項目"),("podcast.html","Podcast"),("daily-reset-tarot.html","塔羅"),("home.html#about","關於"),("contact.html","聯絡")],
-  cta="聯絡我哋",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦"),
+  cta="聯絡我們",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦"),
 }
 def head(L,page,title,desc,cur):
     s=S[L]; r="" if L=="en" else "../"
@@ -96,28 +96,28 @@ C['en']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","An indepen
 <section id="about"><div class="wrap"><div class="grid">
   <div class="col-5"><h2>About the lab</h2></div>
   <div class="col-7">
-    <p class="lead" style="margin-top:0;max-width:none">We work from the outskirts: of the city, and of the disciplines. Art, science and business in the same room.</p>
-    <p>Outskirt Kids Lab is a London-based hub for projects that don't fit neatly into one box: podcasts, YouTube channels, apps, events and whatever comes next. Kids' curiosity, grown-up results. Every experiment gets a number, and every number gets finished.</p>
+    <p class="lead" style="margin-top:0;max-width:none">We start from the outskirts: of the city, and of every discipline. Art, science and business, in the same room.</p>
+    <p>Outskirt Kids Lab is a London-based project hub for ideas that are hard to label: podcasts, YouTube channels, apps, events and whatever comes next. Kids' curiosity, grown-up results. Every experiment gets a number, and every number gets finished.</p>
     <p class="code muted">Founded by Kelwyn Chim · brand designer and creative director</p>
   </div>
 </div></div></section>
 {div(L)}
 <section><div class="wrap cta-block"><h2>Got an idea for the next experiment?</h2><a class="btn btn--yellow" href="contact.html">Get in touch</a></div></section>
 ''')
-C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：podcast、YouTube、app 同活動。Made on the outskirts.","",lambda L:f'''
+C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：Podcast、YouTube、應用程式及活動。Made on the outskirts.","",lambda L:f'''
 <div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
   <div class="hero__text">
   <p class="code">Outskirt Kids Lab · 倫敦 · 項目平台</p>
   <h1>Outskirt<br>Kids Lab</h1>
-  <p class="lead">一個獨立項目平台：podcast、YouTube、app 同活動。Made on the outskirts.</p>
-  <div class="hero__cta"><a class="btn btn--yellow" href="#projects">睇吓有咩項目</a><a class="btn" href="contact.html">一齊合作</a></div>
+  <p class="lead">一個獨立項目平台，涵蓋 Podcast、YouTube、應用程式及活動。Made on the outskirts.</p>
+  <div class="hero__cta"><a class="btn btn--yellow" href="#projects">瀏覽項目</a><a class="btn" href="contact.html">合作洽詢</a></div>
   </div>
-  {star_block("Outskirt Kids Lab 星星 — 拖動轉佢")}
-  <p class="code muted hero-hint">拖住粒星轉佢 ↻</p>
+  {star_block("Outskirt Kids Lab 星星 — 拖動即可旋轉")}
+  <p class="code muted hero-hint">拖動星星即可旋轉 ↻</p>
 </div></div>
 {div(L)}
 <section id="projects"><div class="wrap">
-  <div class="head"><h2>進行中</h2><p class="code muted">每個項目都係一個實驗：有編號、有狀態、有日期。</p></div>
+  <div class="head"><h2>進行中</h2><p class="code muted">每個項目都是一次實驗：有編號、有狀態、有日期。</p></div>
   <div class="grid" id="project-cards"></div>
 </div></section>
 <section id="log"><div class="wrap">
@@ -126,15 +126,15 @@ C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨�
 </div></section>
 {div(L,"line")}
 <section id="about"><div class="wrap"><div class="grid">
-  <div class="col-5"><h2>關於我哋</h2></div>
+  <div class="col-5"><h2>關於我們</h2></div>
   <div class="col-7">
-    <p class="lead" style="margin-top:0;max-width:none">我哋喺邊緣出發：城市嘅邊緣，亦係各個領域嘅邊緣。藝術、科學同商業，放喺同一間房。</p>
-    <p>Outskirt Kids Lab 係一個以倫敦為基地嘅項目平台，專做唔肯乖乖放入一個框嘅項目：podcast、YouTube 頻道、app、活動，同埋下一個未知嘅點子。用小朋友嘅好奇心，做出成年人嘅成果。每個實驗都有編號，每個編號都會做完。</p>
+    <p class="lead" style="margin-top:0;max-width:none">我們從邊緣出發：城市的邊緣，也是各個領域的邊緣。藝術、科學與商業，共處一室。</p>
+    <p>Outskirt Kids Lab 是一個以倫敦為基地的項目平台，專門孕育難以歸類的項目：Podcast、YouTube 頻道、應用程式、活動，以及下一個未知的構想。以孩子的好奇心，做出成熟的成果。每次實驗都有編號，每個編號都會完成。</p>
     <p class="code muted">創辦人 Kelwyn Chim · 品牌設計師、創意總監</p>
   </div>
 </div></div></section>
 {div(L)}
-<section><div class="wrap cta-block"><h2>有下一個實驗嘅點子？</h2><a class="btn btn--yellow" href="contact.html">聯絡我哋</a></div></section>
+<section><div class="wrap cta-block"><h2>有下一個實驗的構想？</h2><a class="btn btn--yellow" href="contact.html">聯絡我們</a></div></section>
 ''')
 # ---------- PODCAST
 def pod(L):
@@ -144,29 +144,29 @@ def pod(L):
   <p class="code">OKL/EXP-001 · Podcast · <span class="sticker" style="margin-left:6px">Soon</span></p>
   <h1 style="margin-top:18px">{"GenZ城市論壇" if z else "GenZ City Forum"}</h1>
   <p class="code muted" style="margin-top:10px">{"GenZ City Forum" if z else "GenZ城市論壇"}</p>
-  <p class="lead">{"為香港人同澳門人而設嘅廣東話清談節目。0 prep, 0 chur, 0嬲。" if z else "A Cantonese talk show for Hongkongers and Macanese. 0 prep, 0 pressure, 0 anger."}</p>
+  <p class="lead">{"專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。" if z else "A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger."}</p>
   <div class="ticket" style="margin-top:32px">
     <div class="ticket__stub"><span class="code">{"第一集" if z else "Episode 01"}</span><b>{"即將推出" if z else "Coming soon"}</b></div>
-    <div class="ticket__go"><a class="btn" href="#listen-on" style="background:#1a1a1a;color:#f3f0e8">{"去邊度聽" if z else "Where to listen"}</a><a class="btn" href="contact.html">{"提議話題" if z else "Pitch a topic"}</a></div>
+    <div class="ticket__go"><a class="btn" href="#listen-on" style="background:#1a1a1a;color:#f3f0e8">{"收聽平台" if z else "Where to listen"}</a><a class="btn" href="contact.html">{"提議話題" if z else "Pitch a topic"}</a></div>
   </div>
 </div>
 {div(L)}
 <section id="listen-on"><div class="wrap">
-  <div class="head"><h2>{"收聽" if z else "Listen"}</h2><p class="code muted">{"而家追蹤，新一集會自動出現。" if z else "Follow now — new episodes show up automatically."}</p></div>
+  <div class="head"><h2>{"收聽" if z else "Listen"}</h2><p class="code muted">{"立即追蹤，新一集推出時會自動出現。" if z else "Follow now — new episodes show up automatically."}</p></div>
   <div class="listen" id="listen"></div>
   <div class="player" id="player"></div>
 </div></section>
 <section><div class="wrap">
   <h2>{"玩法" if z else "How it works"}</h2>
   <div class="facts">
-    <div class="fact"><span class="code muted">01</span><h3>{"開場宣誓" if z else "The oath"}</h3><p>{"每集開頭一齊承諾：無論講咩，唔准嬲。" if z else "Every episode opens with a promise: nobody gets angry. Whatever the topic."}</p></div>
-    <div class="fact"><span class="code muted">02</span><h3>{"真心辯論" if z else "The argument"}</h3><p>{"三個主持，一個城市話題，講真心說話。廣東話，冇劇本。" if z else "Three hosts, one city topic, real opinions. In Cantonese, unscripted."}</p></div>
-    <div class="fact"><span class="code muted">03</span><h3>{"AI 判決" if z else "The verdict"}</h3><p>{"最尾由 AI 幫主持評分。最高分嘅係 MVP，最低分嘅負責揀下集話題。" if z else "At the end, AI scores the hosts. Top scorer is MVP; lowest picks next episode's topic."}</p></div>
+    <div class="fact"><span class="code muted">01</span><h3>{"開場宣誓" if z else "The oath"}</h3><p>{"每集開首一同承諾：無論談甚麼話題，都不准動氣。" if z else "Every episode opens with a shared promise: whatever the topic, nobody gets angry."}</p></div>
+    <div class="fact"><span class="code muted">02</span><h3>{"真心辯論" if z else "The argument"}</h3><p>{"三位主持，一個城市話題，說真心話。粵語進行，沒有劇本。" if z else "Three hosts, one city topic, honest opinions. In Cantonese, with no script."}</p></div>
+    <div class="fact"><span class="code muted">03</span><h3>{"AI 判決" if z else "The verdict"}</h3><p>{"節目最後由 AI 為主持評分。最高分者成為 MVP，最低分者負責選定下集話題。" if z else "At the end, AI scores the hosts. The top scorer is MVP; the lowest picks the next topic."}</p></div>
   </div>
 </div></section>
 '''
-C['en']['podcast.html']=("GenZ City Forum — a podcast from Outskirt Kids Lab","A Cantonese talk show for Hongkongers and Macanese. 0 prep, 0 pressure, 0 anger.","Podcast",pod)
-C['zh']['podcast.html']=("GenZ城市論壇 — Outskirt Kids Lab podcast","為香港人同澳門人而設嘅廣東話清談節目。0 prep, 0 chur, 0嬲。","Podcast",pod)
+C['en']['podcast.html']=("GenZ City Forum — a podcast from Outskirt Kids Lab","A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger.","Podcast",pod)
+C['zh']['podcast.html']=("GenZ城市論壇 — Outskirt Kids Lab podcast","專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。","Podcast",pod)
 # ---------- TAROT
 def tarot(L):
     z=L=='zh'
@@ -174,34 +174,38 @@ def tarot(L):
 <div class="wrap project-hero">
   <p class="code">OKL/EXP-002 · YouTube · <span class="sticker sticker--live" style="margin-left:6px">Live</span></p>
   <h1 style="margin-top:18px">Daily Reset<br>Tarot</h1>
-  <p class="lead">{"YouTube 每日塔羅。每日一抽，一個提示，幫你嘅一日重新開始。逢星期日仲有一星期生活預測。" if z else "A daily tarot reading on YouTube. One pull, one prompt, a fresh start to your day. Every Sunday: a life forecast for the week ahead."}</p>
+  <p class="lead">{"YouTube 每日塔羅。每天抽一張牌，給你一個提示，讓一天重新開始。逢星期日更有一週生活預測。" if z else "A daily tarot reading on YouTube. One card a day, one prompt, a fresh start. Every Sunday: a life forecast for the week ahead."}</p>
   <div class="ticket" style="margin-top:32px">
-    <div class="ticket__stub"><span class="code">{"每日 + 逢星期日" if z else "Daily + Sundays"}</span><b>{"直播中" if z else "Out now"}</b></div>
+    <div class="ticket__stub"><span class="code">{"每日 + 逢星期日" if z else "Daily + Sundays"}</span><b>{"已推出" if z else "Out now"}</b></div>
     <div class="ticket__go" id="tarot-links"></div>
   </div>
 </div>
 {div(L)}
+<section id="watch"><div class="wrap">
+  <div class="head"><h2>{"收看及收聽" if z else "Watch & listen"}</h2><p class="code muted">{"一按即達各平台" if z else "One tap to every platform"}</p></div>
+  <div class="links" id="tarot-platforms"></div>
+</div></section>
 <section><div class="wrap">
-  <h2>{"點樣用" if z else "How to use it"}</h2>
+  <h2>{"如何使用" if z else "How to use it"}</h2>
   <div class="facts">
-    <div class="fact"><span class="code muted">01</span><h3>{"停一停" if z else "Pause"}</h3><p>{"每日揀一個時間，飲杯嘢，諗一諗今日最想處理嘅事。" if z else "Pick a moment each day. Make a drink. Think of the one thing on your mind."}</p></div>
-    <div class="fact"><span class="code muted">02</span><h3>{"抽一張" if z else "Pull"}</h3><p>{"睇當日嘅影片，聽聽今日嗰張牌講咩。" if z else "Watch the day's video and hear what today's card has to say."}</p></div>
-    <div class="fact"><span class="code muted">03</span><h3>{"重新開始" if z else "Reset"}</h3><p>{"帶住一個提示出門，聽日再嚟。" if z else "Take one prompt into your day. Come back tomorrow."}</p></div>
+    <div class="fact"><span class="code muted">01</span><h3>{"停一停" if z else "Pause"}</h3><p>{"每天選一個時間，泡一杯飲品，想想今天最想處理的事。" if z else "Pick a moment each day, make a drink, and think about what you most want to work through today."}</p></div>
+    <div class="fact"><span class="code muted">02</span><h3>{"抽一張" if z else "Pull"}</h3><p>{"觀看當日的影片，聽聽今天的牌想告訴你甚麼。" if z else "Watch the day's video and hear what today's card wants to tell you."}</p></div>
+    <div class="fact"><span class="code muted">03</span><h3>{"重新開始" if z else "Reset"}</h3><p>{"帶著一個提示展開這一天，明天再來。" if z else "Carry one prompt into your day. Come back tomorrow."}</p></div>
   </div>
-  <div class="fact fact--wide"><span class="code muted">{"逢星期日" if z else "Every Sunday"}</span><h3>{"一星期生活預測" if z else "The week ahead"}</h3><p>{"星期日嘅影片幫你睇定下個星期：工作、感情、生活，每樣都有一個提示。" if z else "Sunday's video reads the whole week ahead: work, love and everyday life, with one prompt for each."}</p></div>
+  <div class="fact fact--wide"><span class="code muted">{"逢星期日" if z else "Every Sunday"}</span><h3>{"一週生活預測" if z else "The week ahead"}</h3><p>{"星期日的影片為你預測整個星期：工作、感情與日常生活，各有一個提示。" if z else "Sunday's video forecasts the whole week: work, relationships and everyday life, each with one prompt."}</p></div>
 </div></section>
 '''
 C['en']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","A daily tarot reading on YouTube from Outskirt Kids Lab, plus a weekly life forecast every Sunday.","Tarot",tarot)
-C['zh']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","Outskirt Kids Lab 嘅 YouTube 每日塔羅，逢星期日仲有一星期生活預測。","塔羅",tarot)
+C['zh']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","Outskirt Kids Lab 的 YouTube 每日塔羅，逢星期日更有一週生活預測。","塔羅",tarot)
 # ---------- CONTACT
 def contact(L):
     z=L=='zh'
     return f'''
 <div class="wrap hero contact-page">
   <p class="code">{"聯絡" if z else "Contact"}</p>
-  <h1>{"打個招呼" if z else "Say hi"}</h1>
-  <p class="lead">{"合作、場地、podcast 嘉賓，或者下一個實驗嘅點子，都歡迎嚟信。" if z else "Collaborations, venues, podcast guests or an idea for the next experiment — drop us a line."}</p>
-  <div class="hero__cta"><a class="btn btn--yellow btn--big" data-mail href="#">{"聯絡我哋" if z else "Get in touch"} ↗</a></div>
+  <h1>{"聯絡我們" if z else "Get in touch"}</h1>
+  <p class="lead">{"無論是合作、場地、Podcast 嘉賓，或是下一個實驗的構想，都歡迎來信。" if z else "Whether it's a collaboration, a venue, a podcast guest or an idea for the next experiment, we'd love to hear from you."}</p>
+  <div class="hero__cta"><a class="btn btn--yellow btn--big" data-mail href="#">{"聯絡我們" if z else "Get in touch"} ↗</a></div>
   <p class="code muted" style="margin-top:18px" data-email-text></p>
   <div class="listen" id="contact-socials" style="margin-top:28px"></div>
 </div>
@@ -218,7 +222,7 @@ for L in ('en','zh'):
 def splash(L):
     r="" if L=="en" else "../"
     lang=S[L]["lang"]
-    label="Outskirt Kids Lab — tap the star to enter" if L=="en" else "Outskirt Kids Lab — 撳粒星入去"
+    label="Outskirt Kids Lab — tap the star to enter" if L=="en" else "Outskirt Kids Lab — 點擊星星進入"
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>

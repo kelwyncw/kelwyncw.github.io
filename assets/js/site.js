@@ -8,9 +8,9 @@
     en: { next: "Next experiment", nextBody: 'Something new is on the bench. Got an idea? <a href="contact.html">Tell us.</a>',
           listenOn: "Listen on", soonOn: "Soon on", contact: "Contact",
           epTitle: "First episode lands soon.", epBody: "Follow on your podcast app and it will show up the day it drops.", ep: "Episode 01" },
-    zh: { next: "下一個實驗", nextBody: '有新嘢準備緊。有好主意？<a href="contact.html">話我哋知。</a>',
+    zh: { next: "下一個實驗", nextBody: '新項目正在籌備中。有好構想？<a href="contact.html">告訴我們。</a>',
           listenOn: "收聽：", soonOn: "即將登陸", contact: "聯絡",
-          epTitle: "第一集即將推出。", epBody: "喺你嘅 podcast app 追蹤，一推出就會收到。", ep: "第一集" }
+          epTitle: "第一集即將推出。", epBody: "在你的 Podcast 應用程式追蹤，推出後即可收聽。", ep: "第一集" }
   }[L];
   var stickerClass = function (st) {
     st = (st || "").toUpperCase();
@@ -85,13 +85,20 @@
     }).join("");
   }
 
-  /* tarot links */
-  var tl = document.getElementById("tarot-links");
-  if (tl && C.tarot) {
-    var b = [];
-    if (C.tarot.youtube) b.push('<a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="' + esc(C.tarot.youtube) + '" target="_blank" rel="noopener">YouTube ↗</a>');
-    if (C.tarot.links) b.push('<a class="btn' + (C.tarot.youtube ? '' : '" style="background:#1a1a1a;color:#f3f0e8') + '" href="' + esc(C.tarot.links) + '" target="_blank" rel="noopener">' + (L === "zh" ? "所有連結 ↗" : "All links ↗") + '</a>');
-    tl.innerHTML = b.join("");
+  /* tarot: main buttons in the ticket + full platform list */
+  if (C.tarot && C.tarot.links) {
+    var tl = document.getElementById("tarot-links");
+    if (tl) {
+      tl.innerHTML = C.tarot.links.filter(function (x) { return x.main; }).map(function (x, i) {
+        return '<a class="btn"' + (i === 0 ? ' style="background:#1a1a1a;color:#f3f0e8"' : '') + ' href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(t(x.label)) + ' ↗</a>';
+      }).join("");
+    }
+    var tp = document.getElementById("tarot-platforms");
+    if (tp) {
+      tp.innerHTML = C.tarot.links.map(function (x) {
+        return '<a class="linkbtn" href="' + esc(x.url) + '" target="_blank" rel="noopener"><small>' + esc(x.platform) + '</small><span>' + esc(t(x.label)) + '</span><b aria-hidden="true">↗</b></a>';
+      }).join("") + (C.tarot.linktree ? '<a class="linkbtn linkbtn--ghost" href="' + esc(C.tarot.linktree) + '" target="_blank" rel="noopener"><small>Linktree</small><span>' + (L === "zh" ? "所有連結" : "All links") + '</span><b aria-hidden="true">↗</b></a>' : "");
+    }
   }
 
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
