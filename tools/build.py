@@ -9,12 +9,12 @@ def star_block(label):
     <svg viewBox="0 -40 160 160" aria-hidden="true"><defs><filter id="okl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter></defs>
     <g id="hero-star-rot" style="transform-origin:80px 40px"><path d="{STAR_D}" fill="#1a1a1a" filter="url(#okl-grain)"/></g></svg>
   </div>'''
-PAGES=["index.html","podcast.html","daily-reset-tarot.html","contact.html"]
+PAGES=["home.html","podcast.html","daily-reset-tarot.html","contact.html"]
 
 S={
-'en':dict(lang="en",nav=[("index.html#projects","Projects"),("podcast.html","Podcast"),("daily-reset-tarot.html","Tarot"),("index.html#about","About"),("contact.html","Contact")],
+'en':dict(lang="en",nav=[("home.html#projects","Projects"),("podcast.html","Podcast"),("daily-reset-tarot.html","Tarot"),("home.html#about","About"),("contact.html","Contact")],
   cta="Get in touch",switch=("中","zh"),signoff="Made on the outskirts.",loc="London"),
-'zh':dict(lang="zh-Hant",nav=[("index.html#projects","項目"),("podcast.html","Podcast"),("daily-reset-tarot.html","塔羅"),("index.html#about","關於"),("contact.html","聯絡")],
+'zh':dict(lang="zh-Hant",nav=[("home.html#projects","項目"),("podcast.html","Podcast"),("daily-reset-tarot.html","塔羅"),("home.html#about","關於"),("contact.html","聯絡")],
   cta="聯絡我哋",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦"),
 }
 def head(L,page,title,desc,cur):
@@ -22,8 +22,8 @@ def head(L,page,title,desc,cur):
     other = ("zh/" if L=="en" else "../")+page
     nav="".join(f'<a href="{h}"{" aria-current=\"page\"" if l==cur else ""}>{l}</a>' for h,l in s["nav"])
     zhfont='&family=Chiron+GoRound+TC:wght@400;500;700' if L=='zh' else ''
-    url=SITE+"/"+("" if L=="en" else "zh/")+("" if page=="index.html" else page)
-    alt_en=SITE+"/"+("" if page=="index.html" else page); alt_zh=SITE+"/zh/"+("" if page=="index.html" else page)
+    url=SITE+"/"+("" if L=="en" else "zh/")+page
+    alt_en=SITE+"/"+page; alt_zh=SITE+"/zh/"+page
     return f'''<!doctype html>
 <html lang="{s["lang"]}">
 <head>
@@ -49,7 +49,7 @@ def head(L,page,title,desc,cur):
 </head>
 <body data-root="{r}">
 <header class="bar"><div class="wrap">
-  <a class="bar__home" href="index.html" aria-label="Outskirt Kids Lab"><img class="sig" src="{r}assets/img/okl-signature.svg" alt="Outskirt Kids Lab"><img class="mini" src="{r}assets/img/okl-mini.svg" alt="OKL"></a>
+  <a class="bar__home" href="home.html" aria-label="Outskirt Kids Lab"><img class="sig" src="{r}assets/img/okl-signature.svg" alt="Outskirt Kids Lab"><img class="mini" src="{r}assets/img/okl-mini.svg" alt="OKL"></a>
   <nav aria-label="Main">{nav}</nav>
   <a class="lang" href="{other}" hreflang="{s["switch"][1]}">{s["switch"][0]}</a>
   <a class="btn btn--yellow" href="contact.html">{s["cta"]}</a>
@@ -72,7 +72,7 @@ def div(L,kind="star"): return f'<div class="wrap"><img class="divider" src="{""
 
 C={'en':{},'zh':{}}
 # ---------- INDEX
-C['en']['index.html']=("Outskirt Kids Lab — Made on the outskirts.","An independent London project hub for podcasts, YouTube, apps and events. Made on the outskirts.","",lambda L:f'''
+C['en']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","An independent London project hub for podcasts, YouTube, apps and events. Made on the outskirts.","",lambda L:f'''
 <div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
   <div class="hero__text">
   <p class="code">Outskirt Kids Lab · London · Project hub</p>
@@ -104,7 +104,7 @@ C['en']['index.html']=("Outskirt Kids Lab — Made on the outskirts.","An indepe
 {div(L)}
 <section><div class="wrap cta-block"><h2>Got an idea for the next experiment?</h2><a class="btn btn--yellow" href="contact.html">Get in touch</a></div></section>
 ''')
-C['zh']['index.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：podcast、YouTube、app 同活動。Made on the outskirts.","",lambda L:f'''
+C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：podcast、YouTube、app 同活動。Made on the outskirts.","",lambda L:f'''
 <div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
   <div class="hero__text">
   <p class="code">Outskirt Kids Lab · 倫敦 · 項目平台</p>
@@ -144,7 +144,7 @@ def pod(L):
   <p class="code">OKL/EXP-001 · Podcast · <span class="sticker" style="margin-left:6px">Soon</span></p>
   <h1 style="margin-top:18px">{"GenZ城市論壇" if z else "GenZ City Forum"}</h1>
   <p class="code muted" style="margin-top:10px">{"GenZ City Forum" if z else "GenZ城市論壇"}</p>
-  <p class="lead">{"為香港人同澳門人而設嘅廣東話清談節目。三個主持，一條規矩：唔准嬲。" if z else "A Cantonese talk show for Hongkongers and Macanese. Three hosts, one rule: nobody gets angry."}</p>
+  <p class="lead">{"為香港人同澳門人而設嘅廣東話清談節目。0 prep, 0 chur, 0嬲。" if z else "A Cantonese talk show for Hongkongers and Macanese. 0 prep, 0 pressure, 0 anger."}</p>
   <div class="ticket" style="margin-top:32px">
     <div class="ticket__stub"><span class="code">{"第一集" if z else "Episode 01"}</span><b>{"即將推出" if z else "Coming soon"}</b></div>
     <div class="ticket__go"><a class="btn" href="#listen-on" style="background:#1a1a1a;color:#f3f0e8">{"去邊度聽" if z else "Where to listen"}</a><a class="btn" href="contact.html">{"提議話題" if z else "Pitch a topic"}</a></div>
@@ -165,8 +165,8 @@ def pod(L):
   </div>
 </div></section>
 '''
-C['en']['podcast.html']=("GenZ City Forum — a podcast from Outskirt Kids Lab","A Cantonese talk show for Hongkongers and Macanese. Coming soon from Outskirt Kids Lab.","Podcast",pod)
-C['zh']['podcast.html']=("GenZ城市論壇 — Outskirt Kids Lab podcast","為香港人同澳門人而設嘅廣東話清談節目，即將推出。","Podcast",pod)
+C['en']['podcast.html']=("GenZ City Forum — a podcast from Outskirt Kids Lab","A Cantonese talk show for Hongkongers and Macanese. 0 prep, 0 pressure, 0 anger.","Podcast",pod)
+C['zh']['podcast.html']=("GenZ城市論壇 — Outskirt Kids Lab podcast","為香港人同澳門人而設嘅廣東話清談節目。0 prep, 0 chur, 0嬲。","Podcast",pod)
 # ---------- TAROT
 def tarot(L):
     z=L=='zh'
@@ -174,9 +174,9 @@ def tarot(L):
 <div class="wrap project-hero">
   <p class="code">OKL/EXP-002 · YouTube · <span class="sticker sticker--live" style="margin-left:6px">Live</span></p>
   <h1 style="margin-top:18px">Daily Reset<br>Tarot</h1>
-  <p class="lead">{"YouTube 每日塔羅。每日一抽，一個提示，幫你嘅一日重新開始。" if z else "A daily tarot reading on YouTube. One pull, one prompt, a fresh start to your day."}</p>
+  <p class="lead">{"YouTube 每日塔羅。每日一抽，一個提示，幫你嘅一日重新開始。逢星期日仲有一星期生活預測。" if z else "A daily tarot reading on YouTube. One pull, one prompt, a fresh start to your day. Every Sunday: a life forecast for the week ahead."}</p>
   <div class="ticket" style="margin-top:32px">
-    <div class="ticket__stub"><span class="code">{"每日更新" if z else "Every day"}</span><b>{"直播中" if z else "Out now"}</b></div>
+    <div class="ticket__stub"><span class="code">{"每日 + 逢星期日" if z else "Daily + Sundays"}</span><b>{"直播中" if z else "Out now"}</b></div>
     <div class="ticket__go" id="tarot-links"></div>
   </div>
 </div>
@@ -188,10 +188,11 @@ def tarot(L):
     <div class="fact"><span class="code muted">02</span><h3>{"抽一張" if z else "Pull"}</h3><p>{"睇當日嘅影片，聽聽今日嗰張牌講咩。" if z else "Watch the day's video and hear what today's card has to say."}</p></div>
     <div class="fact"><span class="code muted">03</span><h3>{"重新開始" if z else "Reset"}</h3><p>{"帶住一個提示出門，聽日再嚟。" if z else "Take one prompt into your day. Come back tomorrow."}</p></div>
   </div>
+  <div class="fact fact--wide"><span class="code muted">{"逢星期日" if z else "Every Sunday"}</span><h3>{"一星期生活預測" if z else "The week ahead"}</h3><p>{"星期日嘅影片幫你睇定下個星期：工作、感情、生活，每樣都有一個提示。" if z else "Sunday's video reads the whole week ahead: work, love and everyday life, with one prompt for each."}</p></div>
 </div></section>
 '''
-C['en']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","A daily tarot reading on YouTube from Outskirt Kids Lab.","Tarot",tarot)
-C['zh']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","Outskirt Kids Lab 嘅 YouTube 每日塔羅。","塔羅",tarot)
+C['en']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","A daily tarot reading on YouTube from Outskirt Kids Lab, plus a weekly life forecast every Sunday.","Tarot",tarot)
+C['zh']['daily-reset-tarot.html']=("Daily Reset Tarot — Outskirt Kids Lab","Outskirt Kids Lab 嘅 YouTube 每日塔羅，逢星期日仲有一星期生活預測。","塔羅",tarot)
 # ---------- CONTACT
 def contact(L):
     z=L=='zh'
@@ -213,9 +214,46 @@ for L in ('en','zh'):
     for p in PAGES:
         title,desc,cur,body=C[L][p]
         open(os.path.join(d,p),'w').write(head(L,p,title,desc,cur)+body(L)+foot(L))
+# splash (index.html): yellow, just the star; tap to zoom into home.html
+def splash(L):
+    r="" if L=="en" else "../"
+    lang=S[L]["lang"]
+    label="Outskirt Kids Lab — tap the star to enter" if L=="en" else "Outskirt Kids Lab — 撳粒星入去"
+    return f'''<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outskirt Kids Lab — Made on the outskirts.</title>
+<meta name="description" content="An independent London project hub. Made on the outskirts.">
+<meta property="og:title" content="Outskirt Kids Lab — Made on the outskirts.">
+<meta property="og:description" content="An independent London project hub. Made on the outskirts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{SITE}/{"" if L=="en" else "zh/"}">
+<meta property="og:image" content="{SITE}/assets/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f9e800">
+<link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="{r}assets/img/favicon.png">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
+<link rel="prefetch" href="home.html">
+<link rel="stylesheet" href="{r}assets/css/okl.css">
+</head>
+<body class="splash" data-root="{r}" data-next="home.html">
+<canvas class="grain" id="grain" aria-hidden="true"></canvas>
+<a class="splash__star" id="splash-go" href="home.html" aria-label="{label}">{star_block(label)}</a>
+<div class="splash__fade" id="splash-fade" aria-hidden="true"></div>
+<script src="{r}assets/js/config.js"></script>
+<script src="{r}assets/js/site.js"></script>
+</body>
+</html>
+'''
+for L in ('en','zh'):
+    d=ROOT if L=='en' else os.path.join(ROOT,'zh')
+    open(os.path.join(d,'index.html'),'w').write(splash(L))
 # 404 (root, English, absolute asset paths)
-nf=head('en','index.html',"Lost on the outskirts — Outskirt Kids Lab","Page not found.","").replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('data-root=""','data-root="/"')
-nf=nf.replace('href="index.html','href="/index.html').replace('href="podcast.html','href="/podcast.html').replace('href="daily-reset-tarot.html','href="/daily-reset-tarot.html').replace('href="contact.html','href="/contact.html').replace('href="zh/index.html','href="/zh/index.html')
+nf=head('en','home.html',"Lost on the outskirts — Outskirt Kids Lab","Page not found.","").replace('href="assets/','href="/assets/').replace('src="assets/','src="/assets/').replace('data-root=""','data-root="/"')
+nf=nf.replace('href="home.html','href="/home.html').replace('href="podcast.html','href="/podcast.html').replace('href="daily-reset-tarot.html','href="/daily-reset-tarot.html').replace('href="contact.html','href="/contact.html').replace('href="zh/home.html','href="/zh/home.html')
 ff=foot('en').replace('src="assets/','src="/assets/').replace('href="contact.html','href="/contact.html')
-open(os.path.join(ROOT,'404.html'),'w').write(nf+'<div class="wrap hero"><p class="code">Error 404</p><h1>Lost on<br>the outskirts.</h1><p class="lead">This page doesn\'t exist (yet).</p><div class="hero__cta"><a class="btn btn--yellow" href="/index.html">Back to the hub</a></div></div>\n'+ff)
+open(os.path.join(ROOT,'404.html'),'w').write(nf+'<div class="wrap hero"><p class="code">Error 404</p><h1>Lost on<br>the outskirts.</h1><p class="lead">This page doesn\'t exist (yet).</p><div class="hero__cta"><a class="btn btn--yellow" href="/home.html">Back to the hub</a></div></div>\n'+ff)
 print("built")

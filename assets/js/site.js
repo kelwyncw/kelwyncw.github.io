@@ -106,7 +106,24 @@
     var center = function () { var r = box.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
     var ang = function (e) { var c = center(); return Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180 / Math.PI; };
     var norm = function (d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
-    box.addEventListener("pointerdown", function (e) { dragging = true; last = ang(e); lastT = performance.now(); vel = 0; box.setPointerCapture(e.pointerId); });
+    var downX = 0, downY = 0, moved = 0, zooming = false;
+    box.addEventListener("pointerdown", function (e) { if (zooming) return; dragging = true; last = ang(e); lastT = performance.now(); vel = 0; downX = e.clientX; downY = e.clientY; moved = 0; box.setPointerCapture(e.pointerId); });
+    box.addEventListener("pointermove", function (e) { if (dragging) moved = Math.max(moved, Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY)); });
+    /* splash: a tap (not a drag) on the star zooms into the main page */
+    var go = document.getElementById("splash-go");
+    var enter = function () {
+      if (zooming) return; zooming = true;
+      var next = document.body.getAttribute("data-next") || "home.html";
+      if (reduce) { location.href = next; return; }
+      document.body.classList.add("is-zooming");
+      setTimeout(function () { document.body.classList.add("is-leaving"); }, 820);
+      setTimeout(function () { location.href = next; }, 1050);
+    };
+    if (go) {
+      go.addEventListener("click", function (e) { e.preventDefault(); if (moved < 8) enter(); });
+      go.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); enter(); } });
+      window.addEventListener("pageshow", function (e) { if (e.persisted) { zooming = false; document.body.classList.remove("is-zooming", "is-leaving"); } });
+    }
     box.addEventListener("pointermove", function (e) {
       if (!dragging) return;
       var a = ang(e), d = norm(a - last), now = performance.now();
@@ -124,7 +141,7 @@
     hero.addEventListener("pointerleave", function () { hover = null; });
     var idle = reduce ? 0 : 0.25;
     (function tick() {
-      if (!dragging) { vel += (idle - vel) * 0.03; angle += vel; }
+      if (!dragging && !zooming) { vel += (idle - vel) * 0.03; angle += vel; }
       vel = Math.max(-40, Math.min(40, vel));
       rot.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
       requestAnimationFrame(tick);

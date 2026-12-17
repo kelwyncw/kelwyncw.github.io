@@ -29,8 +29,8 @@ window.OKL = {
       date: "Dec 2026",
       name: { en: "Daily Reset Tarot", zh: "Daily Reset Tarot" },
       pitch: {
-        en: "A daily tarot reading on YouTube. One pull, one prompt, a fresh start to your day.",
-        zh: "YouTube 每日塔羅。每日一抽，一個提示，幫你嘅一日重新開始。"
+        en: "A daily tarot reading on YouTube, plus a life forecast for the week ahead every Sunday.",
+        zh: "YouTube 每日塔羅，逢星期日仲有一星期生活預測。"
       },
       page: "daily-reset-tarot.html"
     },
@@ -41,8 +41,8 @@ window.OKL = {
       date: "2027",
       name: { en: "GenZ City Forum", zh: "GenZ城市論壇" },
       pitch: {
-        en: "A Cantonese talk show for Hongkongers and Macanese. Three hosts, one rule: nobody gets angry.",
-        zh: "為香港人同澳門人而設嘅廣東話清談節目。三個主持，一條規矩：唔准嬲。"
+        en: "A Cantonese talk show for Hongkongers and Macanese. 0 prep, 0 pressure, 0 anger.",
+        zh: "為香港人同澳門人而設嘅廣東話清談節目。0 prep, 0 chur, 0嬲。"
       },
       page: "podcast.html"
     }
@@ -66,6 +66,6 @@ window.OKL = {
   /* DAILY RESET TAROT links */
   tarot: {
     links: "https://linktr.ee/dailyresettarot",
-    youtube: ""   /* optional: paste the YouTube channel link to add a direct button */
+    youtube: "https://www.youtube.com/@DailyResetTarot"
   }
 };

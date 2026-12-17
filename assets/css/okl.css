@@ -159,3 +159,19 @@ html[lang^="zh"] .lead{max-width:30em}
   .hero-star{order:-1;width:min(88vw,420px);justify-self:center}
   .hero-hint{grid-column:1;justify-self:center;order:-1;margin:-12px 0 8px}
 }
+
+/* splash landing: yellow, just the star */
+body.splash{margin:0;height:100vh;height:100dvh;overflow:hidden;background:var(--yellow);display:grid;place-items:center}
+.splash .grain{position:fixed;opacity:.07}
+.splash__star{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:block;width:min(94vw,150vh,1100px);aspect-ratio:1;border-radius:50%;outline-offset:-20%}
+.splash__star:focus-visible{outline:3px solid var(--asphalt)}
+.splash .hero-star{width:100%;justify-self:auto;cursor:pointer;transition:transform .85s cubic-bezier(.7,0,.25,1)}
+.splash.is-zooming .hero-star{transform:scale(60)}
+.splash.is-zooming .hero-star path{filter:none}
+.splash__fade{position:fixed;inset:0;background:var(--chalk);opacity:0;pointer-events:none;z-index:5;transition:opacity .22s ease}
+.splash.is-leaving .splash__fade{opacity:1}
+/* main page fades in after the zoom */
+body:not(.splash){animation:okl-in .35s ease both}
+@keyframes okl-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body:not(.splash){animation:none}}
+.fact--wide{margin-top:16px;background:var(--yellow)}
