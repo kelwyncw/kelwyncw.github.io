@@ -11,7 +11,7 @@ Static site for GitHub Pages. No build step.
 - `assets/img/` — logos, dividers, favicon, social share image
 
 ## Updating
-- **Contact form:** get a free key at web3forms.com with kelwync.w@gmail.com, paste it into `web3formsKey`.
+- **Contact form:** messages go to `contactEmail`. Without a `web3formsKey`, Send opens the visitor's email app; add a free web3forms.com key later to send straight from the page.
 - **Podcast live:** paste the Spotify show ID into `podcast.spotifyShowId`; paste each platform link into `podcast.platforms`. Change the project `status` to `"LIVE"`.
 - **New project:** copy a `{ ... }` block in `projects`; copy `podcast.html` to a new page and edit its text.
 - **Social share image:** after publishing, change the `og:image` line in each page to the full address, e.g. `https://USERNAME.github.io/assets/img/social.png`.

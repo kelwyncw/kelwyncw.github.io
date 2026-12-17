@@ -5,9 +5,13 @@
 
 window.OKL = {
 
-  /* Contact form — get a free access key at https://web3forms.com
-     (type kelwync.w@gmail.com there, the key arrives by email, paste it below) */
-  web3formsKey: "PASTE-YOUR-WEB3FORMS-ACCESS-KEY-HERE",
+  /* Contact form
+     Messages go to contactEmail. Until web3formsKey is filled in, "Send"
+     opens the visitor's email app with the message ready to send.
+     Later (optional): get a free key at https://web3forms.com and paste it
+     below so messages arrive without the visitor's email app. */
+  contactEmail: "kelwync.w@gmail.com",
+  web3formsKey: "",
 
   /* Social links shown in the footer. Leave "" to hide one. */
   social: {

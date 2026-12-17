@@ -74,7 +74,13 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var key = (C.web3formsKey || "");
-      if (!key || key.indexOf("PASTE") === 0) { status.textContent = "The form isn't connected yet — email us instead."; return; }
+      if (!key) {
+        var f = new FormData(form);
+        var body = "Name: " + (f.get("name") || "") + "\nEmail: " + (f.get("email") || "") + "\nTopic: " + (f.get("topic") || "") + "\n\n" + (f.get("message") || "");
+        window.location.href = "mailto:" + (C.contactEmail || "") + "?subject=" + encodeURIComponent("Outskirt Kids Lab — " + (f.get("topic") || "Hello")) + "&body=" + encodeURIComponent(body);
+        status.textContent = "Opening your email app…";
+        return;
+      }
       var data = new FormData(form);
       data.append("access_key", key);
       data.append("subject", "New message from outskirtkidslab website");
