@@ -132,3 +132,15 @@ footer{border-top:var(--bw) solid var(--asphalt);padding:56px 0 32px;margin-top:
   .log th:nth-child(3),.log td:nth-child(3),.log th:nth-child(5),.log td:nth-child(5){display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* language switch, contact, CTA */
+.lang{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border:var(--bw) solid var(--asphalt);border-radius:999px;color:var(--asphalt);text-decoration:none;font:600 14px/1 var(--font-text)}
+.lang:hover{background:var(--raised)}
+.cta-block{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.btn--big{height:60px;padding:0 28px;font-size:20px}
+.contact-page{min-height:52vh}
+.contact-page h1{margin-top:12px}
+html[lang^="zh"]{--font-text:"Jost","Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;--font-title:"Unbounded","Chiron GoRound TC","PingFang TC",sans-serif}
+html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3{letter-spacing:0}
+html[lang^="zh"] .lead{max-width:30em}
+@media (max-width:820px){ .bar .wrap{gap:10px} .bar__home{margin-right:auto} .bar .btn{height:44px;padding:0 14px;font-size:14px} }
