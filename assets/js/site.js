@@ -96,3 +96,60 @@
 
   var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* ---- home hero: spinnable star + animated film grain ---- */
+(function () {
+  var box = document.getElementById("hero-star"), rot = document.getElementById("hero-star-rot");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (box && rot) {
+    var angle = 0, vel = reduce ? 0 : 0.25, dragging = false, last = null, lastT = 0, hover = null;
+    var center = function () { var r = box.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+    var ang = function (e) { var c = center(); return Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180 / Math.PI; };
+    var norm = function (d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; };
+    box.addEventListener("pointerdown", function (e) { dragging = true; last = ang(e); lastT = performance.now(); vel = 0; box.setPointerCapture(e.pointerId); });
+    box.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var a = ang(e), d = norm(a - last), now = performance.now();
+      angle += d; vel = d / Math.max(1, now - lastT) * 16; last = a; lastT = now;
+    });
+    var up = function () { dragging = false; };
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+    /* moving the cursor across the hero nudges the star (desktop) */
+    var hero = box.closest(".hero-home") || document;
+    hero.addEventListener("pointermove", function (e) {
+      if (dragging || e.pointerType !== "mouse") return;
+      if (hover !== null) vel += (e.clientX - hover) * 0.02;
+      hover = e.clientX;
+    });
+    hero.addEventListener("pointerleave", function () { hover = null; });
+    var idle = reduce ? 0 : 0.25;
+    (function tick() {
+      if (!dragging) { vel += (idle - vel) * 0.03; angle += vel; }
+      vel = Math.max(-40, Math.min(40, vel));
+      rot.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+      requestAnimationFrame(tick);
+    })();
+  }
+  var cv = document.getElementById("grain");
+  if (cv) {
+    var S = 160, frames = [], ctx = cv.getContext("2d");
+    var make = function () {
+      var c = document.createElement("canvas"); c.width = c.height = S;
+      var x = c.getContext("2d"), img = x.createImageData(S, S), d = img.data;
+      for (var i = 0; i < d.length; i += 4) { var v = Math.random() * 255 | 0; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+      x.putImageData(img, 0, 0); return c;
+    };
+    for (var k = 0; k < 6; k++) frames.push(make());
+    var fit = function () { var r = cv.getBoundingClientRect(); cv.width = Math.ceil(r.width / 2); cv.height = Math.ceil(r.height / 2); };
+    fit(); window.addEventListener("resize", fit);
+    var f = 0, lastDraw = 0;
+    var draw = function (t) {
+      if (t - lastDraw > 90) {
+        ctx.fillStyle = ctx.createPattern(frames[f++ % frames.length], "repeat");
+        ctx.fillRect(0, 0, cv.width, cv.height); lastDraw = t;
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    reduce ? draw(1000) : requestAnimationFrame(draw);
+  }
+})();

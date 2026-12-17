@@ -2,6 +2,13 @@
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE="https://kelwyncw.github.io"
+import re as _re
+STAR_D=_re.search(r' d="([^"]+)"',open(os.path.join(ROOT,"assets/img/okl-star.svg")).read()).group(1)
+def star_block(label):
+    return f'''<div class="hero-star" id="hero-star" role="img" aria-label="{label}">
+    <svg viewBox="0 -40 160 160" aria-hidden="true"><defs><filter id="okl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter></defs>
+    <g id="hero-star-rot" style="transform-origin:80px 40px"><path d="{STAR_D}" fill="#1a1a1a" filter="url(#okl-grain)"/></g></svg>
+  </div>'''
 PAGES=["index.html","podcast.html","daily-reset-tarot.html","contact.html"]
 
 S={
@@ -66,12 +73,16 @@ def div(L,kind="star"): return f'<div class="wrap"><img class="divider" src="{""
 C={'en':{},'zh':{}}
 # ---------- INDEX
 C['en']['index.html']=("Outskirt Kids Lab — Made on the outskirts.","An independent London project hub for podcasts, YouTube, apps and events. Made on the outskirts.","",lambda L:f'''
-<div class="wrap hero">
+<div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
+  <div class="hero__text">
   <p class="code">Outskirt Kids Lab · London · Project hub</p>
   <h1>Outskirt<br>Kids Lab</h1>
   <p class="lead">An independent project hub for podcasts, YouTube, apps and events. Made on the outskirts.</p>
   <div class="hero__cta"><a class="btn btn--yellow" href="#projects">See the projects</a><a class="btn" href="contact.html">Work with us</a></div>
-</div>
+  </div>
+  {star_block("Outskirt Kids Lab star — drag to spin")}
+  <p class="code muted hero-hint">Drag the star ↻</p>
+</div></div>
 {div(L)}
 <section id="projects"><div class="wrap">
   <div class="head"><h2>What's on</h2><p class="code muted">Every project is an experiment. It gets a number, a status and a date.</p></div>
@@ -94,12 +105,16 @@ C['en']['index.html']=("Outskirt Kids Lab — Made on the outskirts.","An indepe
 <section><div class="wrap cta-block"><h2>Got an idea for the next experiment?</h2><a class="btn btn--yellow" href="contact.html">Get in touch</a></div></section>
 ''')
 C['zh']['index.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：podcast、YouTube、app 同活動。Made on the outskirts.","",lambda L:f'''
-<div class="wrap hero">
+<div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
+  <div class="hero__text">
   <p class="code">Outskirt Kids Lab · 倫敦 · 項目平台</p>
   <h1>Outskirt<br>Kids Lab</h1>
   <p class="lead">一個獨立項目平台：podcast、YouTube、app 同活動。Made on the outskirts.</p>
   <div class="hero__cta"><a class="btn btn--yellow" href="#projects">睇吓有咩項目</a><a class="btn" href="contact.html">一齊合作</a></div>
-</div>
+  </div>
+  {star_block("Outskirt Kids Lab 星星 — 拖動轉佢")}
+  <p class="code muted hero-hint">拖住粒星轉佢 ↻</p>
+</div></div>
 {div(L)}
 <section id="projects"><div class="wrap">
   <div class="head"><h2>進行中</h2><p class="code muted">每個項目都係一個實驗：有編號、有狀態、有日期。</p></div>
