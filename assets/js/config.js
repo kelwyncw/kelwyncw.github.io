@@ -32,7 +32,8 @@ window.OKL = {
         en: "A daily tarot reading on YouTube, plus a life forecast for the week ahead every Sunday.",
         zh: "YouTube 每日塔羅，逢星期日更有一週生活預測。"
       },
-      page: "daily-reset-tarot.html"
+      page: "daily-reset-tarot.html",
+      cover: "assets/img/projects/daily-reset-tarot-card.jpg"
     },
     {
       code: "OKL/EXP-001",

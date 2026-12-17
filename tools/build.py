@@ -1,7 +1,7 @@
 """Builds the English pages (site root) and Chinese pages (/zh/). Run: python3 tools/build.py"""
 import os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE="https://kelwyncw.github.io"
+SITE="https://outskirtkidslab.github.io"
 import re as _re
 STAR_D=_re.search(r' d="([^"]+)"',open(os.path.join(ROOT,"assets/img/okl-star.svg")).read()).group(1)
 def star_block(label):
@@ -9,15 +9,15 @@ def star_block(label):
     <svg viewBox="0 -40 160 160" aria-hidden="true"><defs><filter id="okl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter></defs>
     <g id="hero-star-rot" style="transform-origin:80px 40px"><path d="{STAR_D}" fill="#1a1a1a" filter="url(#okl-grain)"/></g></svg>
   </div>'''
-PAGES=["home.html","projects.html","about.html","podcast.html","daily-reset-tarot.html","contact.html"]
+PAGES=["home.html","projects.html","about.html","podcast.html","daily-reset-tarot.html","contact.html","terms.html","privacy.html"]
 import time as _t
 V=str(int(_t.time()))
 
 S={
 'en':dict(lang="en",nav=[("projects.html","Projects"),("about.html","About"),("contact.html","Contact")],
-  cta="Get in touch",switch=("中","zh"),signoff="Made on the outskirts.",loc="London"),
+  cta="Get in touch",switch=("中","zh"),signoff="Made on the outskirts.",loc="London",terms="Terms",privacy="Privacy"),
 'zh':dict(lang="zh-Hant",nav=[("projects.html","項目"),("about.html","關於"),("contact.html","聯絡")],
-  cta="聯絡我們",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦"),
+  cta="聯絡我們",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦",terms="使用條款",privacy="私隱政策"),
 }
 def head(L,page,title,desc,cur):
     s=S[L]; r="" if L=="en" else "../"
@@ -44,9 +44,7 @@ def head(L,page,title,desc,cur):
 <link rel="icon" type="image/png" sizes="32x32" href="{r}assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="{r}assets/img/favicon.png">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Unbounded:wght@700{zhfont}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/fonts/fonts.css?v={V}">
 <link rel="stylesheet" href="{r}assets/css/okl.css?v={V}">
 </head>
 <body data-root="{r}">
@@ -63,7 +61,7 @@ def foot(L):
     return f'''</main>
 <footer><div class="wrap">
   <p class="signoff">{s["signoff"]} <img src="{r}assets/img/okl-star.svg" alt=""></p>
-  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span></div>
+  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span><span class="code"><a href="terms.html">{s["terms"]}</a> · <a href="privacy.html">{s["privacy"]}</a></span></div>
 </div></footer>
 <script src="{r}assets/js/config.js?v={V}"></script>
 <script src="{r}assets/js/site.js?v={V}"></script>
@@ -203,11 +201,12 @@ def tarot(L):
     <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="https://www.youtube.com/@DailyResetTarot" target="_blank" rel="noopener">{"YouTube 今日塔羅" if z else "Today's reading"} ↗</a><a class="btn" href="#watch">{"所有平台" if z else "All platforms"}</a></div>
   </div>
 </div>
+<div class="wrap"><figure class="project-photo"><img src="{"" if L=="en" else "../"}assets/img/projects/daily-reset-tarot.jpg" alt="{"Daily Reset Tarot：每日塔羅頻道封面" if z else "Daily Reset Tarot channel artwork"}" width="2400" height="1350" loading="eager"></figure></div>
 {div(L)}
 <section id="watch"><div class="wrap">
   <div class="head"><h2>{"收看及收聽" if z else "Watch & listen"}</h2><p class="code muted">{"一按即達各平台" if z else "One tap to every platform"}</p></div>
   <div class="tix-grid">{tix(L)}</div>
-  <div class="player" style="margin-top:56px"><iframe title="Weekly Stars on Spotify" src="https://open.spotify.com/embed/show/{TAROT_SPOTIFY}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+  <div class="player player--consent" style="margin-top:56px" data-embed="https://open.spotify.com/embed/show/{TAROT_SPOTIFY}?utm_source=generator" data-title="Weekly Stars on Spotify"><button class="btn btn--yellow" type="button">{"載入 Spotify 播放器" if z else "Load the Spotify player"}</button><p class="code muted">{"載入後 Spotify 或會設置 Cookie，詳見" if z else "Spotify may set cookies once loaded — see our"} <a href="privacy.html">{"私隱政策" if z else "Privacy policy"}</a></p></div>
 </div></section>
 <section><div class="wrap">
   <h2>{"如何使用" if z else "How to use it"}</h2>
@@ -236,6 +235,51 @@ def contact(L):
 '''
 C['en']['contact.html']=("Contact — Outskirt Kids Lab","Get in touch with Outskirt Kids Lab.","Contact",contact)
 C['zh']['contact.html']=("聯絡 — Outskirt Kids Lab","聯絡 Outskirt Kids Lab。","聯絡",contact)
+
+UPDATED={"en":"17 December 2026","zh":"2026年12月17日"}
+EMAIL="kelwync.w@gmail.com"
+def legal_page(L,title_en,title_zh,sections):
+    z=L=='zh'
+    body="".join(f'<h2>{h[L]}</h2>'+"".join(f'<p>{x}</p>' if not x.startswith("<ul") else x for x in ps[L]) for h,ps in sections)
+    note='<p class="legal-note">本中文版本僅供參考。如中英文版本有任何歧義，概以英文版本為準。</p>' if z else ''
+    return f'''
+<div class="wrap page-head">
+  <p class="code">{"法律資訊" if z else "Legal"}</p>
+  <h1>{title_zh if z else title_en}</h1>
+  <p class="code muted" style="margin-top:20px">{"最後更新：" if z else "Last updated: "}{UPDATED[L]}</p>
+</div>
+<section class="tight-top"><div class="wrap narrow legal">{note}{body}</div></section>
+'''
+M=f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
+PRIVACY=[
+ ({"en":"1. Who we are","zh":"1. 我們是誰"},{"en":[f"Outskirt Kids Lab is an independent project hub run by Kelwyn Chim in London, United Kingdom (“we”, “us”, “our”). We are the controller of the personal data described in this policy. You can contact us at any time at {M}."],"zh":[f"Outskirt Kids Lab 是由 Kelwyn Chim 於英國倫敦營運的獨立項目平台（下稱「我們」）。我們是本政策所述個人資料的控制者。你可隨時透過 {M} 與我們聯絡。"]}),
+ ({"en":"2. What this policy covers","zh":"2. 本政策的適用範圍"},{"en":["This policy explains how we handle personal data when you visit this website (including its Chinese pages) or contact us. It is written to meet the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018 and the Privacy and Electronic Communications Regulations (PECR)."],"zh":["本政策說明你瀏覽本網站（包括中文頁面）或聯絡我們時，我們如何處理你的個人資料。本政策依照英國《一般資料保護條例》（UK GDPR）、《2018 年資料保護法》及《私隱及電子通訊規例》（PECR）撰寫。"]}),
+ ({"en":"3. Information we collect","zh":"3. 我們收集的資料"},{"en":["<ul><li><b>When you email us:</b> your name, email address, the content of your message and anything else you choose to include.</li><li><b>When you visit the site:</b> our hosting provider, GitHub, automatically processes technical data such as your IP address and browser details in order to deliver the pages and keep them secure. We do not receive or store these logs.</li><li><b>Embedded content:</b> some pages offer a Spotify player, which only loads if you choose to load it. Once loaded, Spotify may collect data and set cookies under its own privacy policy. Links to YouTube, Instagram, TikTok, Pinterest and Linktree take you to those services, which have their own policies.</li></ul>","We do not use analytics, advertising cookies or tracking pixels, we do not take payments on this site, and we never sell your personal data. Our fonts are hosted on this website, so no font service receives your data."],"zh":["<ul><li><b>當你電郵給我們：</b>你的姓名、電郵地址、訊息內容，以及你選擇提供的其他資料。</li><li><b>當你瀏覽本網站：</b>我們的託管服務供應商 GitHub 會自動處理你的 IP 地址、瀏覽器資料等技術資訊，以傳送網頁及維護安全。我們不會接收或儲存這些紀錄。</li><li><b>嵌入內容：</b>部分頁面提供 Spotify 播放器，只會在你選擇載入後才會啟動。載入後，Spotify 或會按其私隱政策收集資料及設置 Cookie。前往 YouTube、Instagram、TikTok、Pinterest 及 Linktree 的連結會帶你到相關服務，該等服務各有其私隱政策。</li></ul>","我們不使用任何分析工具、廣告 Cookie 或追蹤像素，不在本網站收取任何款項，亦絕不出售你的個人資料。本網站的字型由本網站自行託管，不會向任何字型服務傳送你的資料。"]}),
+ ({"en":"4. How we use your data and our lawful basis","zh":"4. 資料用途及法律依據"},{"en":["<ul><li>To reply to your enquiry and to discuss collaborations, projects or guest appearances — our legitimate interests in running Outskirt Kids Lab, or taking steps at your request before entering into an agreement.</li><li>To keep the website running and secure — our legitimate interests.</li><li>To meet our legal obligations, for example keeping records required by law — legal obligation.</li></ul>"],"zh":["<ul><li>回覆你的查詢，並商討合作、項目或嘉賓邀請——基於我們營運 Outskirt Kids Lab 的正當利益，或應你要求在訂立協議前採取的步驟。</li><li>維持網站運作及安全——基於我們的正當利益。</li><li>履行法律責任，例如保存法例要求的紀錄——基於法律責任。</li></ul>"]}),
+ ({"en":"5. Who we share it with","zh":"5. 資料分享對象"},{"en":["We only share personal data with service providers that help us run the lab: Google (Gmail, which hosts our email) and GitHub (which hosts this website). If you choose to load the Spotify player, Spotify will receive data directly from your browser. We may also disclose data where the law requires it."],"zh":["我們只會與協助營運本平台的服務供應商分享個人資料：Google（Gmail，託管我們的電郵）及 GitHub（託管本網站）。如你選擇載入 Spotify 播放器，Spotify 將直接從你的瀏覽器接收資料。在法律要求下，我們亦可能披露資料。"]}),
+ ({"en":"6. International transfers","zh":"6. 跨境轉移"},{"en":["Google, GitHub and Spotify may process data outside the UK, including in the United States. Where they do, the transfer is protected by UK adequacy regulations (such as the UK Extension to the EU–US Data Privacy Framework) or by approved safeguards such as the UK International Data Transfer Addendum."],"zh":["Google、GitHub 及 Spotify 或會在英國境外（包括美國）處理資料。如有此情況，相關轉移受英國充分性規例（例如歐美資料私隱框架的英國延伸）或英國國際資料轉移附錄等認可保障措施保護。"]}),
+ ({"en":"7. How long we keep it","zh":"7. 保存期限"},{"en":["We keep emails for as long as we need to deal with your enquiry and for up to two years afterwards, unless we have an ongoing working relationship with you or the law requires us to keep them longer. After that we delete them."],"zh":["我們會在處理你的查詢所需期間保存電郵，並於其後最多保存兩年；除非我們與你有持續的合作關係，或法律要求保存更長時間。期限屆滿後，我們會將其刪除。"]}),
+ ({"en":"8. Your rights","zh":"8. 你的權利"},{"en":[f"Under UK data protection law you have the right to access your personal data, to have it corrected or erased, to restrict or object to how we use it, and to data portability. To use any of these rights, email {M}. We will reply within one month.","If you are unhappy with how we handle your data, please tell us first. You also have the right to complain to the Information Commissioner's Office (ICO) at <a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a> or on 0303 123 1113."],"zh":[f"根據英國資料保護法，你有權查閱你的個人資料、要求更正或刪除、限制或反對我們使用你的資料，以及要求資料可攜。如欲行使上述權利，請電郵至 {M}，我們會於一個月內回覆。","如你不滿意我們處理資料的方式，請先告知我們。你亦有權向英國資訊專員辦公室（ICO）投訴：<a href=\"https://ico.org.uk/make-a-complaint/\" target=\"_blank\" rel=\"noopener\">ico.org.uk</a>，電話 0303 123 1113。"]}),
+ ({"en":"9. Cookies","zh":"9. Cookie"},{"en":["This website does not set any cookies of its own. The Spotify player only loads after you click to load it; Spotify may then set its own cookies. You can control or delete cookies at any time in your browser settings."],"zh":["本網站本身不會設置任何 Cookie。Spotify 播放器只會在你點擊載入後才會啟動，其後 Spotify 或會設置其 Cookie。你可隨時在瀏覽器設定中管理或刪除 Cookie。"]}),
+ ({"en":"10. Children","zh":"10. 兒童"},{"en":[f"This website is not aimed at children under 13. If you believe a child has sent us personal data, please contact {M} and we will delete it."],"zh":[f"本網站並非以 13 歲以下兒童為對象。如你相信有兒童向我們提供了個人資料，請聯絡 {M}，我們會將其刪除。"]}),
+ ({"en":"11. Changes to this policy","zh":"11. 政策更新"},{"en":["We may update this policy from time to time, for example when we add a new project or service. The date at the top shows when it was last changed."],"zh":["我們可能不時更新本政策，例如新增項目或服務時。頁首日期為最後更新日期。"]}),
+]
+TERMS=[
+ ({"en":"1. About these terms","zh":"1. 關於本條款"},{"en":[f"These terms apply to your use of this website, which is run by Kelwyn Chim, trading as Outskirt Kids Lab, in London, United Kingdom (“we”, “us”, “our”). By using the website you agree to these terms. If you do not agree, please do not use the website. Contact: {M}."],"zh":[f"本條款適用於你使用本網站。本網站由 Kelwyn Chim 以 Outskirt Kids Lab 名義於英國倫敦營運（下稱「我們」）。使用本網站即表示你同意本條款；如不同意，請勿使用本網站。聯絡電郵：{M}。"]}),
+ ({"en":"2. Using the website","zh":"2. 使用本網站"},{"en":["The website is free to use. We may update, change, suspend or withdraw any part of it at any time, and we do not guarantee that it will always be available or free from errors.","You must not misuse the website: for example, by introducing viruses or other harmful code, trying to gain unauthorised access to it, or using it for any unlawful purpose."],"zh":["本網站可免費使用。我們可隨時更新、更改、暫停或撤回網站任何部分，亦不保證網站會一直可用或沒有錯誤。","你不得濫用本網站，例如植入病毒或其他有害程式、試圖未經授權存取網站，或將網站用於任何違法用途。"]}),
+ ({"en":"3. Our content and brand","zh":"3. 我們的內容及品牌"},{"en":["Unless stated otherwise, the content on this website — including text, images, the Outskirt Kids Lab name, the OKL star and wordmark — is owned by or licensed to us. You are welcome to view it and to share links to it, but you may not copy, adapt or use it for commercial purposes without our written permission.","Other names and marks shown on this website (such as YouTube, Spotify, Instagram, TikTok, Pinterest and Linktree) belong to their respective owners."],"zh":["除另有說明外，本網站內容——包括文字、圖像、Outskirt Kids Lab 名稱、OKL 星形標誌及字標——均由我們擁有或獲授權使用。歡迎你瀏覽及分享連結，但未經我們書面許可，不得複製、改編或作商業用途。","本網站所示的其他名稱及標記（例如 YouTube、Spotify、Instagram、TikTok、Pinterest 及 Linktree）屬其各自擁有人所有。"]}),
+ ({"en":"4. Information only — including tarot content","zh":"4. 內容僅供參考——包括塔羅內容"},{"en":["The content on this website and in our projects is for general information, entertainment and reflection only. In particular, Daily Reset Tarot readings and forecasts are offered for entertainment and personal reflection; they are not professional advice of any kind, including medical, psychological, legal or financial advice, and you should not rely on them to make important decisions."],"zh":["本網站及各項目的內容僅供一般參考、娛樂及自我反思之用。特別是 Daily Reset Tarot 的塔羅解讀及預測，僅作娛樂及個人反思用途，並不構成任何專業意見（包括醫療、心理、法律或財務意見），你不應依賴其作出重要決定。"]}),
+ ({"en":"5. Links and embedded content","zh":"5. 連結及嵌入內容"},{"en":["This website links to, and may embed content from, third-party services. We have no control over those services and are not responsible for their content, availability or privacy practices. Your use of them is governed by their own terms."],"zh":["本網站載有第三方服務的連結，亦可能嵌入其內容。我們無法控制該等服務，亦不對其內容、可用性或私隱做法負責。你使用該等服務時，須受其條款約束。"]}),
+ ({"en":"6. Messages and ideas you send us","zh":"6. 你寄給我們的訊息及構想"},{"en":["When you contact us, please do not send anything confidential unless we have agreed to keep it confidential in writing. We will handle your personal data as described in our <a href=\"privacy.html\">Privacy policy</a>."],"zh":["聯絡我們時，除非我們已以書面同意保密，否則請勿傳送任何機密資料。我們會按<a href=\"privacy.html\">私隱政策</a>處理你的個人資料。"]}),
+ ({"en":"7. Our responsibility to you","zh":"7. 我們的責任"},{"en":["Nothing in these terms excludes or limits our liability for death or personal injury caused by our negligence, for fraud or fraudulent misrepresentation, or for anything else that cannot be excluded or limited under the law of England and Wales. Nothing in these terms affects your statutory rights as a consumer.","Subject to that, because the website is provided free of charge for general information, we are not liable for any loss or damage arising from your use of, or reliance on, the website or its content. If you use the website for business purposes, we are not liable for any loss of profit, sales, business, revenue, goodwill or data, or for any indirect or consequential loss."],"zh":["本條款不排除或限制我們因疏忽導致死亡或人身傷害、欺詐或欺詐性失實陳述，或其他根據英格蘭及威爾斯法律不得排除或限制的責任。本條款不影響你作為消費者的法定權利。","在上述前提下，由於本網站為免費提供的一般資訊，對於你使用或依賴本網站或其內容而引致的任何損失或損害，我們概不負責。如你將本網站用於商業用途，我們不對任何利潤、銷售、業務、收入、商譽或資料的損失，或任何間接或相應損失負責。"]}),
+ ({"en":"8. Changes to these terms","zh":"8. 條款更新"},{"en":["We may update these terms from time to time. The date at the top shows when they were last changed. Please check this page when you use the website."],"zh":["我們可能不時更新本條款，頁首日期為最後更新日期。請在使用本網站時查閱本頁。"]}),
+ ({"en":"9. Governing law","zh":"9. 管轄法律"},{"en":["These terms are governed by the law of England and Wales. The courts of England and Wales have non-exclusive jurisdiction over any dispute. If you live in Scotland or Northern Ireland, you may also bring proceedings in your local courts."],"zh":["本條款受英格蘭及威爾斯法律管轄。英格蘭及威爾斯法院對任何爭議具非專屬管轄權。如你居於蘇格蘭或北愛爾蘭，亦可在當地法院提出訴訟。"]}),
+ ({"en":"10. Contact","zh":"10. 聯絡我們"},{"en":[f"Questions about these terms? Email {M}."],"zh":[f"如對本條款有任何疑問，請電郵至 {M}。"]}),
+]
+C['en']['terms.html']=("Terms of use — Outskirt Kids Lab","Terms of use for the Outskirt Kids Lab website.","",lambda L:legal_page(L,"Terms of use","使用條款",TERMS))
+C['zh']['terms.html']=("使用條款 — Outskirt Kids Lab","Outskirt Kids Lab 網站使用條款。","",lambda L:legal_page(L,"Terms of use","使用條款",TERMS))
+C['en']['privacy.html']=("Privacy policy — Outskirt Kids Lab","How Outskirt Kids Lab handles your personal data.","",lambda L:legal_page(L,"Privacy policy","私隱政策",PRIVACY))
+C['zh']['privacy.html']=("私隱政策 — Outskirt Kids Lab","Outskirt Kids Lab 如何處理你的個人資料。","",lambda L:legal_page(L,"Privacy policy","私隱政策",PRIVACY))
 
 for L in ('en','zh'):
     d=ROOT if L=='en' else os.path.join(ROOT,'zh'); os.makedirs(d,exist_ok=True)

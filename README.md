@@ -20,6 +20,6 @@ Static site for GitHub Pages. No build step.
 - **Contact:** "Get in touch" opens an email to `contactEmail`.
 - **Podcast live:** paste the Spotify show ID into `podcast.spotifyShowId`; paste each platform link into `podcast.platforms`. Change the project `status` to `"LIVE"`.
 - **New project:** copy a `{ ... }` block in `projects`; copy `podcast.html` to a new page and edit its text.
-- **Social share image:** `https://kelwyncw.github.io/assets/img/social.png` (set in each page's `og:image`).
+- **Social share image:** `https://outskirtkidslab.github.io/assets/img/social.png` (set in each page's `og:image`).
 
 Fonts: Unbounded + Jost from Google Fonts (free, OFL). Logos and dividers are custom-drawn, font-free.

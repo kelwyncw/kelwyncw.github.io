@@ -2,6 +2,7 @@
   var C = window.OKL || {};
   var L = (document.documentElement.lang || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
   var root = document.body.getAttribute("data-root") || "";
+  var zh = L === "zh";
   var t = function (v) { return v && typeof v === "object" ? (v[L] || v.en || "") : (v || ""); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   var T = {
@@ -29,7 +30,7 @@
   if (cards && C.projects) {
     var html = C.projects.map(function (p) {
       return '<a class="card" href="' + esc(p.page || "#") + '">' +
-        '<div class="card__media"><img src="' + root + 'assets/img/okl-star.svg" alt=""></div>' +
+        (p.cover ? '<div class="card__media card__media--photo"><img src="' + root + esc(p.cover) + '" alt="" loading="lazy"></div>' : '<div class="card__media"><img src="' + root + 'assets/img/okl-star.svg" alt=""></div>') +
         '<div class="card__body"><span class="code muted">' + esc(p.code) + ' · ' + esc(t(p.kind)) + '</span>' +
         '<h3>' + esc(t(p.name)) + '</h3><p>' + esc(t(p.pitch)) + '</p></div>' +
         '<span class="' + stickerClass(p.status) + '">' + esc(p.status) + '</span></a>';
@@ -68,6 +69,10 @@
   if (player && C.podcast) {
     var id = (C.podcast.spotifyShowId || "").trim();
     if (id) {
+      player.className = "player player--consent";
+      player.setAttribute("data-embed", "https://open.spotify.com/embed/show/" + encodeURIComponent(id) + "?utm_source=generator");
+      player.innerHTML = '<button class="btn btn--yellow" type="button">' + (zh ? "載入 Spotify 播放器" : "Load the Spotify player") + '</button><p class="code muted">' + (zh ? "載入後 Spotify 或會設置 Cookie，詳見" : "Spotify may set cookies once loaded — see our") + ' <a href="privacy.html">' + (zh ? "私隱政策" : "Privacy policy") + '</a></p>';
+    } else if (false) {
       player.innerHTML = '<iframe title="Spotify" src="https://open.spotify.com/embed/show/' + encodeURIComponent(id) +
         '?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
     } else {
@@ -176,4 +181,16 @@
     };
     reduce ? draw(1000) : requestAnimationFrame(draw);
   }
+
+  /* click-to-load embeds (no third-party cookies until the visitor opts in) */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".player--consent button");
+    if (!b) return;
+    var box = b.closest(".player--consent");
+    var f = document.createElement("iframe");
+    f.src = box.getAttribute("data-embed");
+    f.title = box.getAttribute("data-title") || "Spotify";
+    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    box.className = "player"; box.innerHTML = ""; box.appendChild(f);
+  });
 })();
