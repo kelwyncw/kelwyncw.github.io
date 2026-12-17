@@ -200,6 +200,7 @@ body:not(.splash){animation:okl-in .35s ease both}
 .tix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .tix{display:grid;grid-template-columns:auto 1fr auto;align-items:center;min-height:76px;background:var(--yellow);color:var(--asphalt);text-decoration:none;border:var(--bw) solid var(--asphalt);border-radius:var(--r-md);box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
 .tix:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 0 #1a1a1a}
-.tix__stub{align-self:stretch;display:flex;align-items:center;padding:0 18px;border-right:2px dashed var(--asphalt);font:600 11px/1 var(--font-text);letter-spacing:.1em;text-transform:uppercase;min-width:110px}
+.tix__stub{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:12px 18px;border-right:2px dashed var(--asphalt);font:600 11px/1 var(--font-text);letter-spacing:.1em;text-transform:uppercase;width:124px;box-sizing:border-box}
 .tix__label{padding:0 18px;font-weight:500;font-size:18px;line-height:1.25}
 .tix__arrow{padding-right:20px;font-size:20px}
+.tix__icon{display:block;color:var(--asphalt)}

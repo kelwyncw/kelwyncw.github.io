@@ -178,8 +178,19 @@ TAROT_LINKS=[
  ("Linktree",{"en":"All links","zh":"所有連結"},"https://linktr.ee/dailyresettarot"),
 ]
 TAROT_SPOTIFY="4R14Eyit98D3VgG0cWjmU6"
+
+# generic line icons (not brand logos) — 24px, stroke = currentColor
+ICON={
+ "YouTube":'<path d="M9 7.5v9l7.5-4.5z" fill="currentColor" stroke="none"/><rect x="2.5" y="4.5" width="19" height="15" rx="4"/>',
+ "Spotify":'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.5"/>',
+ "Instagram":'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>',
+ "TikTok":'<path d="M9 18.5a3 3 0 1 1-3-3"/><path d="M9 18.5V4.5h3.5"/><path d="M12.5 4.5c0 3 2 5 5 5"/>',
+ "Pinterest":'<path d="M12 21s6-6.2 6-11a6 6 0 0 0-12 0c0 4.8 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>',
+ "Linktree":'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+}
+def icon(name): return f'<svg class="tix__icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICON.get(name,"")}</svg>'
 def tix(L):
-    return "".join(f'<a class="tix" href="{u}" target="_blank" rel="noopener"><span class="tix__stub">{p}</span><span class="tix__label">{lab[L]}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>' for p,lab,u in TAROT_LINKS)
+    return "".join(f'<a class="tix" href="{u}" target="_blank" rel="noopener"><span class="tix__stub">{icon(p)}<span>{p}</span></span><span class="tix__label">{lab[L]}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>' for p,lab,u in TAROT_LINKS)
 def tarot(L):
     z=L=='zh'
     return f'''
