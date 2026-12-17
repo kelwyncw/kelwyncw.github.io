@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outskirt Kids Lab — Made on the outskirts.</title>
+<meta name="description" content="An independent London project hub for podcasts, apps and events. Made on the outskirts.">
+<meta property="og:title" content="Outskirt Kids Lab — Made on the outskirts.">
+<meta property="og:description" content="An independent London project hub for podcasts, apps and events. Made on the outskirts.">
+<meta property="og:type" content="website">
+<!-- After publishing, replace assets/img/social.png below with the full address, e.g. https://USERNAME.github.io/assets/img/social.png -->
+<meta property="og:image" content="assets/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/okl.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="bar__home" href="index.html" aria-label="Outskirt Kids Lab home"><img class="sig" src="assets/img/okl-signature.svg" alt="Outskirt Kids Lab"><img class="mini" src="assets/img/okl-mini.svg" alt="OKL"></a>
+  <nav aria-label="Main"><a href="index.html#projects">Projects</a><a href="podcast.html">Podcast</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+  <a class="btn btn--yellow" href="index.html#contact">Get in touch</a>
+</div></header>
+<main>
+
+<div class="wrap hero">
+  <p class="code">Outskirt Kids Lab · London · Project hub</p>
+  <h1>Outskirt<br>Kids Lab</h1>
+  <p class="lead">An independent project hub for podcasts, apps and events. Made on the outskirts.</p>
+  <div class="hero__cta"><a class="btn btn--yellow" href="#projects">See the projects</a><a class="btn" href="#contact">Work with us</a></div>
+</div>
+
+<div class="wrap"><img class="divider" src="assets/img/okl-divider-star.svg" alt=""></div>
+
+<section id="projects"><div class="wrap">
+  <div class="head"><h2>What's on</h2><p class="code muted">Every project is an experiment. It gets a number, a status and a date.</p></div>
+  <div class="grid" id="project-cards"></div>
+</div></section>
+
+<section id="log"><div class="wrap">
+  <div class="head"><h2>The lab log</h2></div>
+  <table class="log"><thead><tr><th class="code">Code</th><th class="code">Project</th><th class="code">Kind</th><th class="code">Status</th><th class="code">Date</th></tr></thead><tbody id="lab-log"></tbody></table>
+</div></section>
+
+<div class="wrap"><img class="divider" src="assets/img/okl-divider-line.svg" alt=""></div>
+
+<section id="about"><div class="wrap">
+  <div class="grid">
+    <div class="col-5"><h2>About the lab</h2></div>
+    <div class="col-7">
+      <p class="lead" style="margin-top:0;max-width:none">We work from the outskirts: of the city, and of the disciplines. Art, science and business in the same room.</p>
+      <p>Outskirt Kids Lab is a London-based hub for projects that don't fit neatly into one box: podcasts, apps, events and whatever comes next. Kids' curiosity, grown-up results. Every experiment gets a number, and every number gets finished.</p>
+      <p class="code muted">Founded by Kelwyn Chim · brand designer and creative director</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><img class="divider" src="assets/img/okl-divider-star.svg" alt=""></div>
+
+<section id="contact"><div class="wrap contact">
+  <div>
+    <h2>Say hi</h2>
+    <p class="lead">Got a collaboration, a venue, a guest for the podcast or an idea for the next experiment? Drop a line.</p>
+  </div>
+  <form id="contact-form" novalidate>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>What's it about?
+      <select name="topic"><option>Collaboration</option><option>Podcast</option><option>Press</option><option>Something else</option></select>
+    </label>
+    <label>Message<textarea name="message" required></textarea></label>
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div><button class="btn btn--yellow" type="submit">Send message</button></div>
+    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <p class="signoff">Made on the outskirts. Thanks for showing up. <img src="assets/img/okl-star.svg" alt=""></p>
+  <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · London</span><span class="code" id="socials"></span></div>
+</div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
