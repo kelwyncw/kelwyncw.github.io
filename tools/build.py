@@ -9,12 +9,14 @@ def star_block(label):
     <svg viewBox="0 -40 160 160" aria-hidden="true"><defs><filter id="okl-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="holes"/><feComposite in="SourceGraphic" in2="holes" operator="out"/></filter></defs>
     <g id="hero-star-rot" style="transform-origin:80px 40px"><path d="{STAR_D}" fill="#1a1a1a" filter="url(#okl-grain)"/></g></svg>
   </div>'''
-PAGES=["home.html","podcast.html","daily-reset-tarot.html","contact.html"]
+PAGES=["home.html","projects.html","about.html","podcast.html","daily-reset-tarot.html","contact.html"]
+import time as _t
+V=str(int(_t.time()))
 
 S={
-'en':dict(lang="en",nav=[("home.html#projects","Projects"),("podcast.html","Podcast"),("daily-reset-tarot.html","Tarot"),("home.html#about","About"),("contact.html","Contact")],
+'en':dict(lang="en",nav=[("projects.html","Projects"),("about.html","About"),("contact.html","Contact")],
   cta="Get in touch",switch=("中","zh"),signoff="Made on the outskirts.",loc="London"),
-'zh':dict(lang="zh-Hant",nav=[("home.html#projects","項目"),("podcast.html","Podcast"),("daily-reset-tarot.html","塔羅"),("home.html#about","關於"),("contact.html","聯絡")],
+'zh':dict(lang="zh-Hant",nav=[("projects.html","項目"),("about.html","關於"),("contact.html","聯絡")],
   cta="聯絡我們",switch=("EN","en"),signoff="Made on the outskirts.",loc="倫敦"),
 }
 def head(L,page,title,desc,cur):
@@ -45,7 +47,7 @@ def head(L,page,title,desc,cur):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Unbounded:wght@700{zhfont}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/css/okl.css">
+<link rel="stylesheet" href="{r}assets/css/okl.css?v={V}">
 </head>
 <body data-root="{r}">
 <header class="bar"><div class="wrap">
@@ -63,8 +65,8 @@ def foot(L):
   <p class="signoff">{s["signoff"]} <img src="{r}assets/img/okl-star.svg" alt=""></p>
   <div class="foot"><span class="code muted">© <span id="year">2026</span> Outskirt Kids Lab · {s["loc"]}</span><span class="code" id="socials"></span></div>
 </div></footer>
-<script src="{r}assets/js/config.js"></script>
-<script src="{r}assets/js/site.js"></script>
+<script src="{r}assets/js/config.js?v={V}"></script>
+<script src="{r}assets/js/site.js?v={V}"></script>
 </body>
 </html>
 '''
@@ -78,31 +80,11 @@ C['en']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","An indepen
   <p class="code">Outskirt Kids Lab · London · Project hub</p>
   <h1>Outskirt<br>Kids Lab</h1>
   <p class="lead">An independent project hub for podcasts, YouTube, apps and events. Made on the outskirts.</p>
-  <div class="hero__cta"><a class="btn btn--yellow" href="#projects">See the projects</a><a class="btn" href="contact.html">Work with us</a></div>
+  <div class="hero__cta"><a class="btn btn--yellow" href="projects.html">See the projects</a><a class="btn" href="about.html">About the lab</a></div>
   </div>
   {star_block("Outskirt Kids Lab star — drag to spin")}
   <p class="code muted hero-hint">Drag the star ↻</p>
 </div></div>
-{div(L)}
-<section id="projects"><div class="wrap">
-  <div class="head"><h2>What's on</h2><p class="code muted">Every project is an experiment. It gets a number, a status and a date.</p></div>
-  <div class="grid" id="project-cards"></div>
-</div></section>
-<section id="log"><div class="wrap">
-  <div class="head"><h2>The lab log</h2></div>
-  <table class="log"><thead><tr><th class="code">Code</th><th class="code">Project</th><th class="code">Kind</th><th class="code">Status</th><th class="code">Date</th></tr></thead><tbody id="lab-log"></tbody></table>
-</div></section>
-{div(L,"line")}
-<section id="about"><div class="wrap"><div class="grid">
-  <div class="col-5"><h2>About the lab</h2></div>
-  <div class="col-7">
-    <p class="lead" style="margin-top:0;max-width:none">We start from the outskirts: of the city, and of every discipline. Art, science and business, in the same room.</p>
-    <p>Outskirt Kids Lab is a London-based project hub for ideas that are hard to label: podcasts, YouTube channels, apps, events and whatever comes next. Kids' curiosity, grown-up results. Every experiment gets a number, and every number gets finished.</p>
-    <p class="code muted">Founded by Kelwyn Chim · brand designer and creative director</p>
-  </div>
-</div></div></section>
-{div(L)}
-<section><div class="wrap cta-block"><h2>Got an idea for the next experiment?</h2><a class="btn btn--yellow" href="contact.html">Get in touch</a></div></section>
 ''')
 C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨立項目平台：Podcast、YouTube、應用程式及活動。Made on the outskirts.","",lambda L:f'''
 <div class="hero-home"><canvas class="grain" id="grain" aria-hidden="true"></canvas><div class="wrap hero hero--home">
@@ -110,32 +92,49 @@ C['zh']['home.html']=("Outskirt Kids Lab — Made on the outskirts.","倫敦獨�
   <p class="code">Outskirt Kids Lab · 倫敦 · 項目平台</p>
   <h1>Outskirt<br>Kids Lab</h1>
   <p class="lead">一個獨立項目平台，涵蓋 Podcast、YouTube、應用程式及活動。Made on the outskirts.</p>
-  <div class="hero__cta"><a class="btn btn--yellow" href="#projects">瀏覽項目</a><a class="btn" href="contact.html">合作洽詢</a></div>
+  <div class="hero__cta"><a class="btn btn--yellow" href="projects.html">瀏覽項目</a><a class="btn" href="about.html">關於我們</a></div>
   </div>
   {star_block("Outskirt Kids Lab 星星 — 拖動即可旋轉")}
   <p class="code muted hero-hint">拖動星星即可旋轉 ↻</p>
 </div></div>
-{div(L)}
-<section id="projects"><div class="wrap">
-  <div class="head"><h2>進行中</h2><p class="code muted">每個項目都是一次實驗：有編號、有狀態、有日期。</p></div>
-  <div class="grid" id="project-cards"></div>
-</div></section>
-<section id="log"><div class="wrap">
-  <div class="head"><h2>實驗紀錄</h2></div>
-  <table class="log"><thead><tr><th class="code">編號</th><th class="code">項目</th><th class="code">類型</th><th class="code">狀態</th><th class="code">日期</th></tr></thead><tbody id="lab-log"></tbody></table>
-</div></section>
-{div(L,"line")}
-<section id="about"><div class="wrap"><div class="grid">
-  <div class="col-5"><h2>關於我們</h2></div>
-  <div class="col-7">
-    <p class="lead" style="margin-top:0;max-width:none">我們從邊緣出發：城市的邊緣，也是各個領域的邊緣。藝術、科學與商業，共處一室。</p>
-    <p>Outskirt Kids Lab 是一個以倫敦為基地的項目平台，專門孕育難以歸類的項目：Podcast、YouTube 頻道、應用程式、活動，以及下一個未知的構想。以孩子的好奇心，做出成熟的成果。每次實驗都有編號，每個編號都會完成。</p>
-    <p class="code muted">創辦人 Kelwyn Chim · 品牌設計師、創意總監</p>
-  </div>
-</div></div></section>
-{div(L)}
-<section><div class="wrap cta-block"><h2>有下一個實驗的構想？</h2><a class="btn btn--yellow" href="contact.html">聯絡我們</a></div></section>
 ''')
+
+def projects(L):
+    z=L=='zh'
+    return f'''
+<div class="wrap page-head">
+  <p class="code">{"項目" if z else "Projects"}</p>
+  <h1>{"進行中的實驗" if z else "What's on"}</h1>
+  <p class="lead">{"每個項目都是一次實驗：有編號、有狀態、有日期。" if z else "Every project is an experiment. It gets a number, a status and a date."}</p>
+</div>
+<section class="tight-top"><div class="wrap"><div class="grid" id="project-cards"></div></div></section>
+{div(L,"line")}
+<section><div class="wrap">
+  <div class="head"><h2>{"實驗紀錄" if z else "The lab log"}</h2></div>
+  <table class="log"><thead><tr><th class="code">{"編號" if z else "Code"}</th><th class="code">{"項目" if z else "Project"}</th><th class="code">{"類型" if z else "Kind"}</th><th class="code">{"狀態" if z else "Status"}</th><th class="code">{"日期" if z else "Date"}</th></tr></thead><tbody id="lab-log"></tbody></table>
+</div></section>
+'''
+C['en']['projects.html']=("Projects — Outskirt Kids Lab","Every Outskirt Kids Lab project: podcasts, YouTube, apps and events.","Projects",projects)
+C['zh']['projects.html']=("項目 — Outskirt Kids Lab","Outskirt Kids Lab 所有項目：Podcast、YouTube、應用程式及活動。","項目",projects)
+
+def about(L):
+    z=L=='zh'
+    return f'''
+<div class="wrap page-head">
+  <p class="code">{"關於" if z else "About"}</p>
+  <h1>{"關於我們" if z else "About the lab"}</h1>
+  <p class="lead">{"我們從邊緣出發：城市的邊緣，也是各個領域的邊緣。藝術、科學與商業，共處一室。" if z else "We start from the outskirts: of the city, and of every discipline. Art, science and business, in the same room."}</p>
+</div>
+{div(L)}
+<section><div class="wrap narrow">
+  <p class="body-lg">{"Outskirt Kids Lab 是一個以倫敦為基地的項目平台，專門孕育難以歸類的項目：Podcast、YouTube 頻道、應用程式、活動，以及下一個未知的構想。" if z else "Outskirt Kids Lab is a London-based project hub for ideas that are hard to label: podcasts, YouTube channels, apps, events and whatever comes next."}</p>
+  <p class="body-lg">{"以孩子的好奇心，做出成熟的成果。每次實驗都有編號，每個編號都會完成。" if z else "Kids' curiosity, grown-up results. Every experiment gets a number, and every number gets finished."}</p>
+  <p class="code muted" style="margin-top:40px">{"創辦人 Kelwyn Chim · 品牌設計師、創意總監" if z else "Founded by Kelwyn Chim · brand designer and creative director"}</p>
+  <div class="hero__cta" style="margin-top:48px"><a class="btn btn--yellow" href="projects.html">{"瀏覽項目" if z else "See the projects"}</a><a class="btn" href="contact.html">{"聯絡我們" if z else "Get in touch"}</a></div>
+</div></section>
+'''
+C['en']['about.html']=("About — Outskirt Kids Lab","About Outskirt Kids Lab, an independent London project hub.","About",about)
+C['zh']['about.html']=("關於 — Outskirt Kids Lab","關於 Outskirt Kids Lab：倫敦獨立項目平台。","關於",about)
 # ---------- PODCAST
 def pod(L):
     z=L=='zh'
@@ -168,6 +167,19 @@ def pod(L):
 C['en']['podcast.html']=("GenZ City Forum — a podcast from Outskirt Kids Lab","A Cantonese talk show for listeners in Hong Kong and Macau. 0 prep, 0 pressure, 0 anger.","Podcast",pod)
 C['zh']['podcast.html']=("GenZ城市論壇 — Outskirt Kids Lab podcast","專為香港及澳門聽眾而設的粵語清談節目。0 prep, 0 chur, 0嬲。","Podcast",pod)
 # ---------- TAROT
+
+TAROT_LINKS=[
+ ("YouTube",{"en":"Today's reading","zh":"今日塔羅"},"https://www.youtube.com/@DailyResetTarot"),
+ ("YouTube",{"en":"Sunday Reset: your week ahead","zh":"星期日一週預測"},"https://www.youtube.com/playlist?list=PLPTGCUf97HzI"),
+ ("Spotify",{"en":"Weekly Stars podcast","zh":"Weekly Stars Podcast"},"https://open.spotify.com/show/4R14Eyit98D3VgG0cWjmU6"),
+ ("Instagram",{"en":"@dailyresettarot","zh":"@dailyresettarot"},"https://www.instagram.com/dailyresettarot"),
+ ("TikTok",{"en":"@dailyresettarot","zh":"@dailyresettarot"},"https://tiktok.com/@dailyresettarot"),
+ ("Pinterest",{"en":"Boards","zh":"靈感板"},"https://www.pinterest.com/dailyresettarot/"),
+ ("Linktree",{"en":"All links","zh":"所有連結"},"https://linktr.ee/dailyresettarot"),
+]
+TAROT_SPOTIFY="4R14Eyit98D3VgG0cWjmU6"
+def tix(L):
+    return "".join(f'<a class="tix" href="{u}" target="_blank" rel="noopener"><span class="tix__stub">{p}</span><span class="tix__label">{lab[L]}</span><span class="tix__arrow" aria-hidden="true">↗</span></a>' for p,lab,u in TAROT_LINKS)
 def tarot(L):
     z=L=='zh'
     return f'''
@@ -177,13 +189,14 @@ def tarot(L):
   <p class="lead">{"YouTube 每日塔羅。每天抽一張牌，給你一個提示，讓一天重新開始。逢星期日更有一週生活預測。" if z else "A daily tarot reading on YouTube. One card a day, one prompt, a fresh start. Every Sunday: a life forecast for the week ahead."}</p>
   <div class="ticket" style="margin-top:32px">
     <div class="ticket__stub"><span class="code">{"每日 + 逢星期日" if z else "Daily + Sundays"}</span><b>{"已推出" if z else "Out now"}</b></div>
-    <div class="ticket__go" id="tarot-links"></div>
+    <div class="ticket__go"><a class="btn" style="background:#1a1a1a;color:#f3f0e8" href="https://www.youtube.com/@DailyResetTarot" target="_blank" rel="noopener">{"YouTube 今日塔羅" if z else "Today's reading"} ↗</a><a class="btn" href="#watch">{"所有平台" if z else "All platforms"}</a></div>
   </div>
 </div>
 {div(L)}
 <section id="watch"><div class="wrap">
   <div class="head"><h2>{"收看及收聽" if z else "Watch & listen"}</h2><p class="code muted">{"一按即達各平台" if z else "One tap to every platform"}</p></div>
-  <div class="links" id="tarot-platforms"></div>
+  <div class="tix-grid">{tix(L)}</div>
+  <div class="player" style="margin-top:56px"><iframe title="Weekly Stars on Spotify" src="https://open.spotify.com/embed/show/{TAROT_SPOTIFY}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
 </div></section>
 <section><div class="wrap">
   <h2>{"如何使用" if z else "How to use it"}</h2>
@@ -241,14 +254,14 @@ def splash(L):
 <link rel="icon" type="image/png" sizes="512x512" href="{r}assets/img/favicon.png">
 <link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="prefetch" href="home.html">
-<link rel="stylesheet" href="{r}assets/css/okl.css">
+<link rel="stylesheet" href="{r}assets/css/okl.css?v={V}">
 </head>
 <body class="splash" data-root="{r}" data-next="home.html">
 <canvas class="grain" id="grain" aria-hidden="true"></canvas>
 <a class="splash__star" id="splash-go" href="home.html" aria-label="{label}">{star_block(label)}</a>
 <div class="splash__fade" id="splash-fade" aria-hidden="true"></div>
-<script src="{r}assets/js/config.js"></script>
-<script src="{r}assets/js/site.js"></script>
+<script src="{r}assets/js/config.js?v={V}"></script>
+<script src="{r}assets/js/site.js?v={V}"></script>
 </body>
 </html>
 '''
